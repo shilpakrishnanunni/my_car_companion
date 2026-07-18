@@ -1,7 +1,7 @@
 import { Module } from "@nitrostack/core";
 
 import { SmartcarTools } from "./smartcar.tools.js";
-import { SmartcarService } from "../../services/smartcar.service.js";
+import { SmartcarService } from "../../services/smartcar.controller.ts/index.js";
 import { SQLiteService } from "../../services/sqlite.service.js";
 
 @Module({

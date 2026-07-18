@@ -7,7 +7,7 @@ import {
 } from "@nitrostack/core";
 
 import { OAuthGuard } from "../../guards/oauth.guard.js";
-import { SmartcarService } from "../../services/smartcar.service.js";
+import { SmartcarService } from "../../services/smartcar.controller.ts/index.js";
 import { SQLiteService } from "../../services/sqlite.service.js";
 
 const ConnectVehicleSchema = z.object({

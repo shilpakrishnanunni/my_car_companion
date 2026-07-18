@@ -1,5 +1,5 @@
 import { Controller, Get, Query, Res } from "@nitrostack/core";
-import { SmartcarService } from "../../services/smartcar.service";
+import { SmartcarService } from "../../services/smartcar.controller.ts";
 import { SQLiteService } from "../../services/sqlite.service";  
 
 @Controller("smartcar")
