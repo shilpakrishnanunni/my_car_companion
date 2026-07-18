@@ -32,7 +32,7 @@ export class SQLiteService {
             return;
         }
 
-        const dbPath = 'data/garage.db';
+        const dbPath = process.env.DB_PATH ?? "data/garage.db";
 
         mkdirSync(dirname(dbPath), { recursive: true });
 
