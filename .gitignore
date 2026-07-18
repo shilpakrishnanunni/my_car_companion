@@ -55,3 +55,4 @@ app.db
 
 # Optional: local uploads
 uploads/
+.nitrostudio/

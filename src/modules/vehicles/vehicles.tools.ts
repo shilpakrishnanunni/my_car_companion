@@ -78,6 +78,7 @@ export class VehicleTools {
         inputSchema: ListVehiclesSchema
     })
     @UseGuards(OAuthGuard)
+    @Widget("garage")
     async listVehicles(
         _: z.infer<typeof ListVehiclesSchema>,
         ctx: ExecutionContext
