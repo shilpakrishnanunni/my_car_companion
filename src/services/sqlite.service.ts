@@ -353,6 +353,35 @@ export class SQLiteService {
         );
     }
 
+    async connectSmartcarVehicle(input: {
+        vehicleId: string;
+        ownerId: string;
+        smartcarVehicleId: string;
+        accessToken: string;
+        refreshToken: string;
+    }) {
+        await this.db.run(
+            `
+        UPDATE vehicles
+        SET
+            smartcar_vehicle_id = ?,
+            smartcar_access_token = ?,
+            smartcar_refresh_token = ?,
+            updated_at = ?
+        WHERE id = ?
+          AND owner_id = ?
+        `,
+            [
+                input.smartcarVehicleId,
+                input.accessToken,
+                input.refreshToken,
+                new Date().toISOString(),
+                input.vehicleId,
+                input.ownerId
+            ]
+        );
+    }
+
     async close(): Promise<void> {
         if (!this.initialized) {
             return;

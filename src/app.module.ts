@@ -4,7 +4,7 @@ import { VehiclesModule } from './modules/vehicles/vehicles.module.js';
 import { MaintenanceModule } from './modules/maintenance/maintenance.module.js';
 import { SystemHealthCheck } from './health/system.health.js';
 import { PromptsModule } from './modules/prompts/prompts.module.js';
-// import { SmartcarModule } from './modules/smartcar/smartcar.module.js';
+import { SmartcarModule } from './modules/smartcar/smartcar.module.js';
 
 /**
  * Root Application Module
@@ -101,7 +101,7 @@ import { PromptsModule } from './modules/prompts/prompts.module.js';
     // FlightsModule,
     VehiclesModule,
     MaintenanceModule,
-    // SmartcarModule
+    SmartcarModule,
     PromptsModule,
   ],
   providers: [

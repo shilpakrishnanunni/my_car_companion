@@ -46,12 +46,12 @@ Thumbs.db
 tmp/
 temp/
 
-# SQLite (for your project later)
-*.db
-*.sqlite
-*.sqlite3
-data/
-app.db
+# # SQLite (for your project later)
+# *.db
+# *.sqlite
+# *.sqlite3
+# data/
+# app.db
 
 # Optional: local uploads
 uploads/
