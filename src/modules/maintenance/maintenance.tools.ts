@@ -110,7 +110,7 @@ export class MaintenanceTools {
         inputSchema: ListMaintenanceHistorySchema
     })
     @UseGuards(OAuthGuard)
-    @Widget("maintenance-history")
+    // @Widget("maintenance-history")
     async listMaintenanceHistory(
         input: ListMaintenanceHistoryInput,
         ctx: ExecutionContext
