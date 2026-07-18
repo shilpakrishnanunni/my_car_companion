@@ -50,7 +50,117 @@ interface FlightSearchData {
 export default function FlightSearchResults() {
     const { getToolOutput, callTool } = useWidgetSDK();
     const theme = useTheme();
-    const data = getToolOutput<FlightSearchData>();
+    const data: FlightSearchData = {
+    searchParams: {
+        origin: "COK",
+        destination: "DEL",
+        departureDate: "2026-07-25",
+        returnDate: "2026-07-30",
+        passengers: {
+            adults: 2,
+            children: 1,
+            infants: 0
+        },
+        cabinClass: "Economy"
+    },
+
+    totalOffers: 3,
+
+    offers: [
+        {
+            id: "FLT001",
+            totalAmount: "18500",
+            totalCurrency: "INR",
+            fareType: "Economy Saver",
+            refundable: false,
+            changeable: true,
+
+            outbound: {
+                origin: "COK",
+                destination: "DEL",
+                departureTime: "2026-07-25T08:30:00",
+                arrivalTime: "2026-07-25T11:45:00",
+                duration: "3h 15m",
+                stops: 0,
+                airline: "IndiGo",
+                flightNumber: "6E 514"
+            },
+
+            return: {
+                origin: "DEL",
+                destination: "COK",
+                departureTime: "2026-07-30T18:10:00",
+                arrivalTime: "2026-07-30T21:30:00",
+                duration: "3h 20m",
+                stops: 0,
+                airline: "IndiGo",
+                flightNumber: "6E 517"
+            }
+        },
+
+        {
+            id: "FLT002",
+            totalAmount: "21250",
+            totalCurrency: "INR",
+            fareType: "Flexi",
+            refundable: true,
+            changeable: true,
+
+            outbound: {
+                origin: "COK",
+                destination: "DEL",
+                departureTime: "2026-07-25T11:15:00",
+                arrivalTime: "2026-07-25T15:30:00",
+                duration: "4h 15m",
+                stops: 1,
+                airline: "Air India",
+                flightNumber: "AI 684"
+            },
+
+            return: {
+                origin: "DEL",
+                destination: "COK",
+                departureTime: "2026-07-30T16:40:00",
+                arrivalTime: "2026-07-30T21:00:00",
+                duration: "4h 20m",
+                stops: 1,
+                airline: "Air India",
+                flightNumber: "AI 683"
+            }
+        },
+
+        {
+            id: "FLT003",
+            totalAmount: "25400",
+            totalCurrency: "INR",
+            fareType: "Business",
+            refundable: true,
+            changeable: true,
+
+            outbound: {
+                origin: "COK",
+                destination: "DEL",
+                departureTime: "2026-07-25T14:20:00",
+                arrivalTime: "2026-07-25T17:30:00",
+                duration: "3h 10m",
+                stops: 0,
+                airline: "Vistara",
+                flightNumber: "UK 748"
+            },
+
+            return: {
+                origin: "DEL",
+                destination: "COK",
+                departureTime: "2026-07-30T09:15:00",
+                arrivalTime: "2026-07-30T12:25:00",
+                duration: "3h 10m",
+                stops: 0,
+                airline: "Vistara",
+                flightNumber: "UK 749"
+            }
+        }
+    ]
+};
     const isDark = theme === 'dark';
 
     const handleFlightClick = async (offerId: string) => {
