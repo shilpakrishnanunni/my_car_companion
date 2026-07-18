@@ -3,6 +3,7 @@ import { McpApp, Module, ConfigModule, OAuthModule } from '@nitrostack/core';
 import { VehiclesModule } from './modules/vehicles/vehicles.module.js';
 import { MaintenanceModule } from './modules/maintenance/maintenance.module.js';
 import { SystemHealthCheck } from './health/system.health.js';
+// import { SmartcarModule } from './modules/smartcar/smartcar.module.js';
 
 /**
  * Root Application Module
@@ -98,7 +99,8 @@ import { SystemHealthCheck } from './health/system.health.js';
 
     // FlightsModule,
     VehiclesModule,
-    MaintenanceModule
+    MaintenanceModule,
+    // SmartcarModule
   ],
   providers: [
     // Health Checks
