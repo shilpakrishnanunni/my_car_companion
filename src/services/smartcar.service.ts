@@ -1,70 +1,70 @@
 import { Injectable } from "@nitrostack/core";
-import smartcar from "smartcar";
 
 @Injectable()
 export class SmartcarService {
-    private client: smartcar.AuthClient;
-
-    constructor() {
-        this.client = new smartcar.AuthClient({
-            clientId: process.env.SMARTCAR_CLIENT_ID!,
-            clientSecret: process.env.SMARTCAR_CLIENT_SECRET!,
-            redirectUri: process.env.SMARTCAR_REDIRECT_URI!,
-            mode: process.env.SMARTCAR_MODE === "live" ? "live" : "test"
-        });
-    }
 
     /**
-     * Generate the Smartcar OAuth URL.
+     * Generate a mock authorization URL.
      */
     getAuthorizationUrl(state: string) {
-        return this.client.getAuthUrl([
-            "read_vehicle_info",
-            "read_odometer"
-        ], state);
+        return `https://connect.smartcar.com/oauth/authorize?mock=true&state=${encodeURIComponent(state)}`;
     }
 
     /**
-     * Exchange OAuth authorization code for tokens.
+     * Mock OAuth token exchange.
      */
     async exchangeCode(code: string) {
-        return this.client.exchangeCode(code);
+        return {
+            accessToken: "mock-access-token",
+            refreshToken: "mock-refresh-token",
+            expiresIn: 7200,
+            tokenType: "Bearer",
+            code
+        };
     }
 
     /**
-     * Retrieve all vehicles linked to the authenticated Smartcar account.
+     * Mock connected vehicles.
      */
     async getVehicles(accessToken: string) {
-        return smartcar.getVehicles(accessToken);
+        return {
+            accessToken,
+            vehicles: [
+                "mock-vehicle-001"
+            ]
+        };
     }
 
     /**
-     * Basic vehicle information.
+     * Mock vehicle information.
      */
     async getVehicleInfo(
         vehicleId: string,
         accessToken: string
     ) {
-        const vehicle = new smartcar.Vehicle(
-            vehicleId,
+        return {
+            id: vehicleId,
+            make: "Toyota",
+            model: "Camry SE",
+            year: 2021,
+            vin: "JTDB11HK0M3000001",
             accessToken
-        );
-
-        return vehicle.info();
+        };
     }
 
     /**
-     * Current odometer reading.
+     * Mock odometer.
      */
     async getOdometer(
         vehicleId: string,
         accessToken: string
     ) {
-        const vehicle = new smartcar.Vehicle(
+        return {
             vehicleId,
-            accessToken
-        );
-
-        return vehicle.odometer();
+            distance: 70250,
+            unit: "km",
+            accessToken,
+            updatedAt: new Date().toISOString()
+        };
     }
 }
