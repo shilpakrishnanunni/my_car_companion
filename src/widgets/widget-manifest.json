@@ -429,6 +429,63 @@
         "vehicle",
         "maintenance"
       ]
+    },
+    {
+      "uri": "/maintenance-history",
+      "name": "Maintenance History",
+      "description": "Displays the maintenance history for a vehicle.",
+      "examples": [
+        {
+          "name": "Vehicle Maintenance History",
+          "description": "Shows completed maintenance records for a vehicle.",
+          "data": {
+            "success": true,
+            "vehicle": {
+              "id": "14bb30a6-94a5-4426-9923-7a49b65657c7",
+              "year": 2021,
+              "make": "Toyota",
+              "model": "Camry SE",
+              "nickname": "First Car"
+            },
+            "count": 3,
+            "history": [
+              {
+                "id": "rec_001",
+                "serviceType": "Oil Change",
+                "performedAt": "2026-07-18",
+                "odometer": 65655,
+                "cost": 3500,
+                "notes": "Changed engine oil and oil filter.",
+                "nextDueDate": "2027-01-18",
+                "nextDueOdometer": 70655
+              },
+              {
+                "id": "rec_002",
+                "serviceType": "Tyre Rotation",
+                "performedAt": "2026-04-12",
+                "odometer": 61000,
+                "cost": 1200,
+                "notes": "Rotated all four tyres.",
+                "nextDueOdometer": 71000
+              },
+              {
+                "id": "rec_003",
+                "serviceType": "Air Filter Replacement",
+                "performedAt": "2025-12-02",
+                "odometer": 55000,
+                "cost": 900,
+                "notes": "Replaced engine air filter."
+              }
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "maintenance",
+        "history",
+        "vehicle",
+        "garage"
+      ]
     }
   ],
   "generatedAt": "2025-01-01T00:00:00.000Z"
