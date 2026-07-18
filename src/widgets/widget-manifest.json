@@ -389,6 +389,46 @@
         "booking",
         "order"
       ]
+    },
+    {
+      "uri": "/garage",
+      "name": "Garage",
+      "description": "Displays the authenticated user's vehicles.",
+      "examples": [
+        {
+          "name": "Garage",
+          "description": "User's saved vehicles",
+          "data": {
+            "success": true,
+            "count": 2,
+            "vehicles": [
+              {
+                "id": "14bb30a6-94a5-4426-9923-7a49b65657c7",
+                "nickname": "First Car",
+                "year": 2021,
+                "make": "Toyota",
+                "model": "Camry SE",
+                "vin": "scsdc5465651",
+                "currentOdometer": 65655
+              },
+              {
+                "id": "e8aec024-26fc-4a1f-a29f-e2f7052f90ec",
+                "nickname": null,
+                "year": 2021,
+                "make": "Volkswagen",
+                "model": "Passat",
+                "vin": null,
+                "currentOdometer": null
+              }
+            ]
+          }
+        }
+      ],
+      "tags": [
+        "garage",
+        "vehicle",
+        "maintenance"
+      ]
     }
   ],
   "generatedAt": "2025-01-01T00:00:00.000Z"

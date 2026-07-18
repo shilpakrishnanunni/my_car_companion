@@ -3,6 +3,7 @@ import {
     ExecutionContext,
     Injectable,
     UseGuards,
+    Widget,
     z
 } from "@nitrostack/core";
 
@@ -109,6 +110,7 @@ export class MaintenanceTools {
         inputSchema: ListMaintenanceHistorySchema
     })
     @UseGuards(OAuthGuard)
+    @Widget("maintenance-history")
     async listMaintenanceHistory(
         input: ListMaintenanceHistoryInput,
         ctx: ExecutionContext
